@@ -1,0 +1,75 @@
+# ───────────────────────────────────────────────────────────
+#  Data, indexes, target repos — never commit these
+# ───────────────────────────────────────────────────────────
+# Cloned target repos that the RAG indexes against (microservices-demo,
+# langchain, etc.). Multi-GB and freely available upstream.
+data/
+backend/data/
+**/microservices-demo/
+**/langchain/
+**/langchain-ai_langchain/
+**/GoogleCloudPlatform_microservices-demo/
+**/Fincept-Corporation_FinceptTerminal/
+
+# ChromaDB persistent stores
+**/chroma/
+**/chroma-ms/
+*.sqlite3
+
+# ───────────────────────────────────────────────────────────
+#  Python
+# ───────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# uv lock is checked in (reproducible builds), uv cache is not
+.uv/
+
+# ───────────────────────────────────────────────────────────
+#  Node / Vite / TypeScript
+# ───────────────────────────────────────────────────────────
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+vite.config.ts.timestamp-*
+
+# ───────────────────────────────────────────────────────────
+#  Environment & secrets
+# ───────────────────────────────────────────────────────────
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# ───────────────────────────────────────────────────────────
+#  IDE / OS junk
+# ───────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# ───────────────────────────────────────────────────────────
+#  Misc scratch
+# ───────────────────────────────────────────────────────────
+Untitled
+scratch/
+notes.md
+*.log

@@ -1,0 +1,720 @@
+:root {
+  --bg: #0f0d13;
+  --panel: #1a1720;
+  --panel-2: #221d2c;
+  --text: #ecebf0;
+  --muted: #9a94a8;
+  --accent: #9900e6; /* Coditas violet */
+  --accent-2: #c778f5;
+  --border: #2a2536;
+  --code-bg: #0b0910;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+header.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;                 /* pills wrap under on narrow viewports */
+}
+
+.app-header-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;                    /* allow title to shrink instead of pushing pills off */
+  flex: 1 1 auto;
+}
+
+.app-header-title {
+  min-width: 0;                    /* same — lets long subtitle ellipsize instead of clipping */
+}
+
+.app-header-pills {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;                        /* pills have their own margin-left so use small gap */
+  flex-shrink: 0;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+header .sub {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.45;
+  margin-top: 2px;
+}
+
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 11px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  margin-left: 8px;
+}
+.pill.stub { color: #ffb347; border-color: #4a3a1e; }
+.pill.bedrock { color: #7bd88f; border-color: #254a32; }
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.panel h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+input, select, textarea, button {
+  font: inherit;
+}
+
+textarea.question {
+  width: 100%;
+  min-height: 96px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 12px;
+  resize: vertical;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+select, input[type="text"] {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  padding: 8px 10px;
+}
+
+button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+button:hover { background: var(--accent-2); }
+button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+button.secondary {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.answer {
+  white-space: pre-wrap;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.55;
+  max-height: 420px;
+  overflow: auto;
+}
+
+.caret {
+  display: inline-block;
+  margin-left: 1px;
+  color: #9900E6;
+  animation: caret-blink 1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  50% { opacity: 0; }
+}
+
+.source {
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  font-size: 12px;
+}
+.source .head { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.source .path { color: var(--accent-2); font-family: ui-monospace, monospace; }
+.source .dist { color: var(--muted); }
+.source pre { margin: 6px 0 0; white-space: pre-wrap; color: var(--muted); font-size: 11px; max-height: 120px; overflow: auto; }
+
+table.graph-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.graph-table th, table.graph-table td {
+  text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border);
+}
+table.graph-table th { color: var(--muted); font-weight: 500; }
+
+.error {
+  background: #3a1d1d;
+  border: 1px solid #5e2a2a;
+  color: #ffb4b4;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.kv { color: var(--muted); font-size: 12px; }
+.kv b { color: var(--text); font-weight: 600; }
+
+/* Dependency graph canvas */
+.graph-canvas {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+.graph-canvas .react-flow__attribution { display: none; }
+.graph-canvas .react-flow__controls-button {
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+  fill: var(--text);
+}
+.graph-canvas .react-flow__controls-button:hover { background: var(--panel); }
+.graph-canvas .react-flow__node { font-family: inherit; }
+.graph-canvas .react-flow__node:hover {
+  box-shadow: 0 0 0 2px var(--accent-2);
+}
+
+/* Hide default connection handles — we don't support user-drawn connections
+ * and they clutter the node (small circles/squares leaking through label). */
+.graph-canvas .react-flow__handle {
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+}
+
+/* Default react-flow selection/focus outline clashes with our hub glow. */
+.graph-canvas .react-flow__node.selected {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent) !important;
+}
+
+.graph-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  color: var(--muted);
+  font-size: 11px;
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+}
+.graph-legend .swatch {
+  display: inline-block;
+  width: 18px;
+  height: 10px;
+  margin-right: 6px;
+  vertical-align: middle;
+  border-radius: 2px;
+}
+.graph-legend .swatch.hub { background: #2b1a3d; border: 1px solid var(--accent); }
+.graph-legend .swatch.edge-normal { background: #6b5d85; height: 3px; border-radius: 0; }
+.graph-legend .swatch.edge-cycle { background: #ff5470; height: 3px; border-radius: 0; }
+
+/* AST-tree legend swatches — match KIND_STYLES in AstTreeView.tsx */
+.graph-legend .swatch.ast-module   { background: #2b1a3d; border: 1px solid #9900e6; }
+.graph-legend .swatch.ast-class    { background: #20324a; border: 1px solid #4f9cf9; }
+.graph-legend .swatch.ast-function { background: #1e3a2a; border: 1px solid #6dd38f; }
+.graph-legend .swatch.ast-import   { background: #2d2a1c; border: 1px solid #d4c069; }
+.graph-legend .swatch.ast-control  { background: #2a2332; border: 1px solid #8a7aa8; }
+.graph-legend .swatch.ast-return   { background: #1c2a2e; border: 1px solid #6da9b8; }
+
+/* ---- AST color-meaning panel (below the tree canvas) -------------------
+ * Replaces the flat .graph-legend strip for the AST tree view with a
+ * labeled, multi-row legend that explains what each color represents. The
+ * flat strip was too terse for the non-technical half of the audience.
+ * Layout is a grid: swatch | kind | description, with consistent column
+ * widths so rows align vertically.
+ */
+.ast-color-legend {
+  border-top: 1px solid var(--border);
+  background: var(--panel);
+  padding: 12px 16px;
+}
+.ast-color-legend-title {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.ast-color-legend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 24px;
+}
+@media (max-width: 900px) {
+  .ast-color-legend-grid { grid-template-columns: 1fr; }
+}
+.ast-legend-row {
+  display: grid;
+  grid-template-columns: 18px 86px 1fr;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  line-height: 1.3;
+}
+.ast-legend-swatch {
+  width: 16px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid transparent;
+  display: inline-block;
+}
+.ast-legend-kind {
+  color: #ecebf0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.ast-legend-desc {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.ast-color-legend-footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* AST file picker row */
+.ast-controls {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.ast-controls select {
+  flex: 0 1 auto;
+  min-width: 180px;
+}
+.ast-controls select.file-picker {
+  flex: 1 1 320px;
+  min-width: 260px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+
+/* AST drill-down: source panel shown when a module/class/function is clicked */
+.ast-tree-with-source {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: stretch;
+}
+.ast-tree-with-source > .graph-canvas {
+  min-width: 0; /* allow shrink when side panel is present */
+}
+@media (max-width: 1000px) {
+  .ast-tree-with-source {
+    grid-template-columns: 1fr; /* stack on narrower screens */
+  }
+}
+
+.ast-source-panel {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ast-source-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.ast-source-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ast-source-kind {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--panel-2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-weight: 600;
+}
+.ast-source-kind[data-kind="module"]   { color: #c778f5; border-color: #9900e6; }
+.ast-source-kind[data-kind="class"]    { color: #7fbcff; border-color: #4f9cf9; }
+.ast-source-kind[data-kind="function"] { color: #8be0a4; border-color: #6dd38f; }
+
+.ast-source-name {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.ast-source-meta {
+  font-size: 11px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ast-source-body {
+  overflow: auto;
+  max-height: 560px;
+}
+
+.ast-source-code {
+  margin: 0;
+  padding: 8px 0;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.ast-source-line {
+  display: flex;
+  gap: 12px;
+  padding: 0 12px;
+}
+.ast-source-line:hover { background: rgba(199,120,245,0.06); }
+
+.ast-source-gutter {
+  color: #4a4458;
+  text-align: right;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.ast-source-text {
+  white-space: pre;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ==================================================================== */
+/* Full-page AST Tree Explorer — activated when App state view === "ast" */
+/* ==================================================================== */
+
+.ast-page {
+  /* Fill the viewport below the app's top header. The top offset is driven
+     by a CSS variable set by App.tsx's ResizeObserver, so the overlay never
+     clips the header's subtitle/nav regardless of font loading, responsive
+     wrapping, or future header content changes. The fallback (95px) matches
+     the measured height at desktop sizes in case the variable hasn't been
+     set yet (first paint). */
+  position: fixed;
+  top: var(--app-header-bottom, 95px);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 10;
+}
+
+.ast-page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  flex-shrink: 0;
+}
+
+.ast-page-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ast-page-title h1 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: -0.01em;
+}
+
+.ast-page-title .sub {
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+.ast-page-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ast-back {
+  padding: 6px 12px !important;
+  font-size: 12px;
+}
+
+.ast-page-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  min-height: 0; /* allow the children to scroll */
+}
+
+/* ---- left sidebar: filters + file list ---- */
+
+.ast-sidebar {
+  border-right: 1px solid var(--border);
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ast-sidebar-filters {
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ast-sidebar-filters label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ast-sidebar-filters select {
+  width: 100%;
+}
+
+.ast-sidebar-heading {
+  padding: 10px 16px;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+}
+
+.ast-file-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+
+.ast-file-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-bottom: 1px solid rgba(42, 37, 54, 0.5);
+  cursor: pointer;
+  transition: background 0.08s;
+}
+.ast-file-item:hover { background: var(--panel-2); }
+.ast-file-item.active {
+  background: #2b1a3d;
+  border-left: 3px solid var(--accent);
+  padding-left: 9px;
+}
+
+.ast-lang-badge {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--code-bg);
+  color: var(--muted);
+  min-width: 34px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.ast-lang-badge.lang-python     { color: #5fb0e0; border-color: #2d4a5e; }
+.ast-lang-badge.lang-go         { color: #7bc9c9; border-color: #2d4a4a; }
+.ast-lang-badge.lang-java       { color: #e07b7b; border-color: #5e2d2d; }
+.ast-lang-badge.lang-javascript { color: #e0c95f; border-color: #5e522d; }
+.ast-lang-badge.lang-typescript { color: #5f8fe0; border-color: #2d3d5e; }
+.ast-lang-badge.lang-c_sharp    { color: #b37be0; border-color: #4a2d5e; }
+
+.ast-file-meta { min-width: 0; flex: 1; }
+.ast-file-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.ast-file-sub {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* ---- main area: tree + optional source split ---- */
+
+.ast-main {
+  padding: 16px;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+.ast-main--split {
+  grid-template-columns: minmax(420px, 1fr) minmax(360px, 1fr);
+}
+@media (max-width: 1100px) {
+  .ast-main--split {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr auto;
+  }
+}
+
+.ast-main-tree,
+.ast-main-source {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ast-main-source .ast-source-body { max-height: 70vh; }
+
+.ast-main-footer {
+  margin-top: 10px;
+  padding: 0 4px;
+}
+
+/* The tree canvas inside the full-page view should fill available height
+   rather than the fixed 560px from the embedded mode. */
+.ast-page .graph-canvas { flex: 1; min-height: 0; }
+.ast-page .graph-canvas > div[style] {
+  /* The outer ReactFlow wrapper sets height inline; we override via !important
+     because we can't touch component-level inline styles from CSS otherwise. */
+  height: 100% !important;
+}
+
+.ast-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--muted);
+}
+.ast-empty-title {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+/* ---- top-nav view toggle in the main app header ---- */
+
+.view-nav {
+  display: flex;
+  gap: 6px;
+  margin-left: 16px;
+}
+.view-nav button {
+  background: var(--panel-2);
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 500;
+}
+.view-nav button.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.view-nav button:hover:not(.active) {
+  background: var(--panel);
+  color: var(--text);
+}
